@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О себе</title>
+    <link rel="stylesheet" href="style.css">
+    <!--Ссылки взяты из fonts.google.com - Гугл шрифты-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--Шапка с навигацией и баннером-->
+    <header>
+        <!--Навигация: логотип, ссылки и кнопка-->
+        <div class="container_nav">
+            <img src="Assets/dragon.png" alt="Логотип"> <!--alt - это текст-заглушка на случай, если по заданому пути файла/картинки не окажется: вместо фото отобразится значение атрибута alt-->
+            <nav> <!--Специалный навигационный блочный контейнер-->
+                <a class="nav_link font_24_reg" href="#about">About me</a> <!--# - стандартная заглушка ссылки, которая нужна для понимания пользователями и разрабами, что ссылка не работает или её нет-->
+                <a class="nav_link font_24_reg" href="#hard">Hard Skills</a>
+                <a class="nav_link font_24_reg" href="#soft">Soft Skills</a>
+                <a class="nav_link font_24_reg" href="keis.html">Кейсы</a>
+                <a class="nav_link font_24_reg" href="#faq">FAQ</a>
+            </nav>
+            <!-- Значений в атрибуте class можно указывать несколько через пробел -->
+            <button class="btn font_24_reg" type="button">Связаться</button>
+        </div>
+        <!--Баннер: основная информация, целевое действие и ваше фото-->
+        <div class="header_banner">
+            <div class="banner_info">
+                <div class="banner_speciality">
+                    <img src="Assets/header.png" alt="Специальность: ">
+                    <h2 class="font_32_reg">Backend-разработчик</h2>
+                </div>
+                <h1 class="font_64_sbold">Лысков Ростислав Владимирович</h1>
+                <p class="font_24_reg">Разработчик с искренним интересом к разработке к созданию цифровых продуктов. Верю, что код - это исскуство превращать идеи в системы.</p>
+                <div class="btns">
+                    <button type="button" id="header_btn_green" class="font_24_reg">Связаться</button>
+                    <a href="keis.html"><button type="button" class="font_24_reg">Кейсы</button></a>
+                </div>
+            </div>
+            <img src="Assets/rkQCTZHVOz7xCpXHqq3upbhkJkCA-cdFLKm_A5lJHuRPTBST2R5KDbBjg4B1iMzen0sXWnTYKW_Q_Zo0DvT8In22.png" alt="Моё фото">
+        </div>
+    </header>
+    <main>
+        <section class="container_about_me">
+            <div class="sec_title">
+                <a href="" name="about"></a>
+                <h1 class="font_64_sbold">About me</h1>
+                <h2 class="font_32_reg">Кто я и чем занимаюсь</h2>
+            </div>
+            <p class="font_24_reg">Я Лысков Ростислав Владимирович, учусь в МБОУ № 32. Пробовал мобильную разработку, 3D‑моделирование, но в итоге сильнее всего меня зацепило IT.
+Нравится, что тут идея быстро становится чем‑то реальным: написал — и программа уже работает. Ценю чёткую логику: любая задача раскладывается на понятные шаги, и приятно, когда всё складывается в рабочий результат.
+Хочу делать простые, но полезные вещи — такие, которые реально помогают. Сейчас пробую разные задачи, беру чуть сложнее прежних — чтобы понемногу расти. IT для меня — это про понятные решения и свой результат, и мне нравится этот путь. </p>
+        </section>
+
+        <section class="container_soft-skills">
+            <div class="soft-skills_header">
+                <a href="" name="soft"></a>
+                <h2 class="soft-skills_title">Soft Skills</h2>
+                <p class="font_32_reg">Мои гибкие навыки</p>
+            </div>
+            <div class="soft-skills_carts">
+                <div class="cart">
+            <img src="Assets/icons8-креативность-50.png" alt="Креативность" class="cart_icon">
+            <div class="cart_text">
+                <h3 class="font_32_sbold">Креативность</h3>
+                <p class="font_24_reg">Ищу нестандартные пути</p>
+                </div>
+            </div>
+            <div class="cart">
+            <img src="Assets/icons8-коммуникация-50.png" alt="Коммуникация" class="cart_icon">
+                <div class="cart_text">
+                <h3 class="font_32_sbold">Коммуникация</h3>
+                <p class="font_24_reg">Нахожу общий язык</p>
+                </div>
+            </div>
+        <div class="cart">
+            <img src="Assets/icons8-открытая-книга-50.png" alt="Обучаемость" class="cart_icon">
+            <div class="cart_text">
+                <h3 class="font_32_sbold">Обучаемость</h3>
+                <p class="font_24_reg">Быстро осваиваю новое</p>
+            </div>
+        </div>
+        <div class="cart">
+            <img src="Assets/icons8-лупа-50.png" alt="Внимательность" class="cart_icon">
+            <div class="cart_text">
+                <h3 class="font_32_sbold">Внимательность</h3>
+                <p class="font_24_reg">Замечаю важные детали</p>
+            </div>
+        </div>
+    </div>
+        </section>
+
+        <section class="container_organisations">
+            <h2 class="font_32_reg">Организации-партнёры моих проектов</h2>
+            <div class="organisations_carts">
+                <div class="cart">
+                    <img src="Assets/akk_logo_main_0.png" alt="Академия">
+                </div>
+            </div>
+        </section>
+
+        <section class="hard-skills_container"></section>
+            <div class="sec_title">
+                <a href="" name="hard"></a>
+                <h1 class="font_64_sbold">Hard Skills</h1>
+                <h2 class="font_32_sbold">Мои профессиональные навыки</h2>
+                <div class="grid_container">
+        <div class="cart big_cart1">
+            <h3>Hard Skill 1</h3>
+            <p class="font_24_reg">Описание</p>
+        </div>
+        <div class="cart">
+            <h3>Hard Skill 2</h3>
+            <p class="font_24_reg">Описание</p>
+        </div>
+        <div class="cart">
+            <h3>Hard Skill 3</h3>
+            <p class="font_24_reg">Описание</p>
+        </div>
+        <div class="cart big_cart4">
+            <h3>Hard Skill 4</h3>
+            <p class="font_24_reg">Описание</p>
+        </div>
+    </div>
+                <a href="#" class="btn_font_24_reg">Все кейсы</a>
+            </div>
+
+                <section class="faq_container" id="faq">
+            <div class="faq_info">
+                <h1 class="font_64_sbold">FAQ Section</h1>
+                <p class="font_24_reg">Частые вопросы обо мне и что я могу предложить</p>
+            </div>
+
+            <div class="faq_list">
+                <details class="faq_item">
+                    <summary class="font_24_reg">Вопрос</summary>
+                    <div class="faq_answer font_24_reg">
+                        ответ
+                    </div>
+                </details>
+
+                <details class="faq_item">
+                    <summary class="font_24_reg">Вопрос</summary>
+                    <div class="faq_answer font_24_reg">
+                        ответ
+                    </div>
+                </details>
+
+                <details class="faq_item">
+                    <summary class="font_24_reg">Вопрос</summary>
+                    <div class="faq_answer font_24_reg">
+                        ответ
+                    </div>
+                </details>
+
+                <details class="faq_item">
+                    <summary class="font_24_reg">Вопрос</summary>
+                    <div class="faq_answer font_24_reg">
+                        ответ
+                    </div>
+                </details>
+            </div>
+        </section>
+        <section class="contacts_container">
+            <div class="contacts">
+                <a href="" name="faq"> </a>
+                <div class="header_contacts">
+                    <h1>Контакты</h1>
+                    <div class="icones">
+                        <a href="#"><img src="Assets/icons8-телеграм-50.png" alt="Телеграм"></a>
+                        <a href="#"><img src="Assets/icons8-discord-50.png" alt="Дискорд"></a>
+                        <a href="#"><img src="Assets/icons8-вконтакте-30.png" alt="Вконтакте"></a>
+                        <a href="#"><img src="Assets/icons8-телефон-50.png" alt="Телефон"></a>
+                    </div>
+                </div>
+                <p class="contacts_p font_24_reg">По всем вопросам, включая вопросы сотрудничества вы можете написать мне в социальных сетях или отправить форму обратной связи. Я свяжусь с вами в ближайшие 4 часа с момента отправки.</p>
+            </div>
+            <div class="form">
+                <h1 class="font_64_sbold">Форма для связи</h1>
+                <div class="inputs">
+                    <input class="font_24_reg" type="text" name="fio" id="input_fio" placeholder="ФИО*" required>
+                    <input class="font_24_reg" type="email" name="email" id="input_email" placeholder="Почта*" required>
+                    <input class="font_24_reg" type="tel" name="telefon" id="input_tel" placeholder="Номер телефона*" required>
+                    <input class="font_24_reg" type="tema" name="tema" id="input_tema" placeholder="Тема*" required>
+                    <input class="font_24_reg" type="question" name="question" id="input_question"placeholder="Вопрос*" required>
+                    <button class="font_24_reg" type="submit">Отправить</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+</body>
+</html>

@@ -1,0 +1,635 @@
+body{
+    width: 100%; /*я всегда указываю*/
+    margin: 0; /*сбрасываем отступы по умолчанию*/
+    background-color: #0039C8;
+
+    font-family: "Rubik", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+* /*этот селектор означает буквально "все элементы на странице"*/
+*::before, /*разберем позже*/
+*::after { /*разберем позже*/
+    box-sizing: border-box;
+    /* Это свойство меняет способ расчёта размеров элемента.
+    По умолчанию (content-box): width и height задают размер только содержимого. 
+    Padding и border добавляются сверху, из-за чего реальный размер элемента 
+    становится больше заданного. С border-box: width и height включают в себя 
+    соде2ржимое + padding + border. Элемент никогда не «раздувается» 
+    сверх заданной ширины/высоты. 
+    Пусть элемент имеет {width: 200px; padding: 20px; border: 5px solid black;}, 
+    тогда при content-box реальная ширина = 200 + 20·2 + 5·2 = 250px,
+    а при border-box реальная ширина = 200px (padding и border включительны).*/
+}
+
+/*Сброс отступов по умолчанию*/
+h1, h2, h3, h4, h5, h6, p, a {
+    margin: 0;
+}
+
+h1 {
+    line-height: 80px;
+}
+
+h2 {
+    line-height: 30px;
+}
+
+.font_24_reg {
+    font-family: "Rubik", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.font_32_reg {
+    font-family: "Rubik", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.font_64_sbold {
+    font-family: "Rubik", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 64px;
+    font-weight: 600;
+}
+
+/*=====================Header=====================*/
+/*Шапка с навигацией*/
+header {
+    width: 100%;
+    margin: 0;
+
+    background-color: #030A55;
+}
+
+.container_nav {
+    padding: 20px 50px;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/*чтобы не выделять отдельный id или класс единственному "такому" элементу на странице, 
+можно обращаться к конкретным тегам через их родительские контейнеры: 
+если я хочу поменять img только в шапке в навигационном контейнере, я говорю: 
+"найди header, в нём найди .nav_container, а в нём все img, которые там есть
+и примени заданные стили" или на языке стилей - перечисление селекторов через пробел 
+от родителя до нужного дочернего (header .nav_container img), но так как .nav_container 
+относится к единственному контейнеру, можно не уточнять, что нужно искать именно в header*/
+.container_nav img {
+    width: 93px;
+    height: 93px;
+}
+
+.container_nav nav {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 24px;
+}
+    @media (max-width: 970px) {
+    .container_nav nav{
+        display:none
+    }
+    .container_nav .logo{
+        width: 64px;
+        height: 64px;
+    }
+
+    .container_nav .btn{
+        width:180px;
+        height: 40px;
+    }
+    .font_24_reg,
+    .font_24_sbold{
+        font-size:18px
+    }
+
+    .font_32_reg,
+    .font_32_sbold {
+        font-size: 24px
+    }
+    .font_64_sbold,
+    .font_64_reg{
+        font-size:48px
+    }
+    .h1{
+        line-height: 45px;
+    }
+    .h2{
+        line-height:22px;
+    }
+    .p{
+        line-height: 18px;
+    }
+    .h3{
+        line-height:22px;
+    }
+    .container_nav .icone{
+        width: 32px;
+        height: 32px;
+        border: none;
+        background-color: #030E52;
+        display:inline-block;
+    }
+    .header_banner .general_foto{
+        width: 371px;
+        height: 428px
+    }
+}
+
+
+.nav_link {
+    color:  #0039C8;
+    text-decoration: none;
+    transition: color 0.6s;
+}
+.nav_link:hover{
+    text-decoration: underline;
+}
+
+.nav_link:active{
+    color: #D9FFDE
+}
+
+.btn {
+    width: 206px;
+    height: 48px;
+    text-align: center;
+    border: 0px;
+    border-radius: 6px;
+    color: #030A55;
+    background-color: #51CEDB;
+    cursor: pointer;
+} 
+.container_nav .btn:hover{
+    background-color: #51CEDB;
+    color: #FFDCD9;
+    border:  3px solid #FFDCD9;
+    box-shadow: 5px 5px 0 0 #00000035;
+    transition: color 0.1s linear, background-color 0.2s linear;
+}
+.container_nav .btn:active{
+    background-color: #1391D0;
+    color: #030A55;
+    border: none;
+    box-shadow: none;
+    transition: color 0.1s linear, background-color 0.2s linear;
+}
+
+/*Баннер*/
+.header_banner {
+    padding: 20px 50px;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #51CEDB;
+}
+
+.header_banner img {
+    width: 433px;
+    height: 500px;
+}
+
+.header_banner .general_foto{
+    width: clamp(326px, 10vw, 433px);
+    height: clamp(402px, 10vw, 500px)
+}
+
+.banner_info {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 500px;
+}
+
+@media (min-width: 700px){
+    .banner_info {
+        width: 50%;
+    }
+}
+
+
+.banner_speciality {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.banner_info p {
+    line-height: 30px;
+}
+
+.banner_speciality img {
+    width:32px;
+    height: 32px;
+}
+
+.btns #header_btn_green{
+    margin-right: 20px;
+    background-color: #1391D0;
+}
+
+.btns button {
+    text-align: center;
+    width: 320px;
+    height: 68px;
+    border: 0px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #030A55;
+    background-color: #51CEDB;
+}
+.header_banner .btns button:hover{
+    background-color: #0039C8;
+    color: #FFDCD9;
+    border:  3px solid #FFDCD9;
+    box-shadow: 5px 5px 0 0 #00000035;
+    transition: color 0.1s linear, background-color 0.2s linear;
+}
+
+.header_banner .btns button:active{
+    background-color: #1391D0;
+    color: #030A55;
+    border: none;
+    box-shadow: none;
+    transition: color 0.1s linear, background-color 0.2s linear;
+}
+
+/*=====================Main=====================*/
+section {
+    padding: 20px 50px;
+}
+
+.sec_title h1 {
+    margin-bottom: 12px;
+    line-height: 80px;
+    text-align: center;
+}
+
+.container_about_me {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+}
+
+.container_about_me p {
+    text-align: center;
+    justify-content:center;
+}
+.container_soft-skills {
+    background-color: #0039C8;
+    padding: 50px 40px;
+}
+
+.soft-skills_header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.soft-skills_title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #030A55;
+    margin: 0 0 8px 0;
+}
+
+.container_soft-skills .font_32_reg {
+    font-size: 24px;
+    font-weight: 400;
+    color: #030A55;
+    margin: 0;
+}
+
+.soft-skills_carts {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.container_soft-skills .cart {
+    background-color: #030A55;
+    width: 25%;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+.container_soft-skills .cart_icon {
+    display: block;
+    width: 72px;
+    height: 72px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 90px;
+    box-sizing: border-box;
+}
+
+.container_soft-skills .font_32_sbold {
+    font-size: 26px;
+    font-weight: 600;
+    color: #0039C8;
+    margin: 0 0 8px 0;
+}
+
+.container_soft-skills .font_24_reg {
+    font-size: 16px;
+    font-weight: 400;
+    color: #0039C8;
+    margin: 0;
+}
+
+.container_organisations {
+    background-color: #030A55;
+    color: #0039C8;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 50px;
+    align-items: center;
+    text-align: center;
+}
+
+.organisations_carts .cart{
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height: 300px;
+}
+
+.organisations_carts .cart img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.hard-skills_container {
+    background-color: #0039C8; /* Синий фон как на макете */
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hard-skills_container .btn{
+    text-decoration: none;
+    height: inherit;
+    padding: 5px 0;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.grid_container{
+    display: grid;
+    grid-template-rows: repeat(2, 300px);
+    grid-template-columns: 2fr 1fr 2fr;
+    width: 100%;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+}
+
+.grid_container .cart{
+    border-radius: 6px;
+    background-image: linear-gradient(#030E52) ;
+    color: #0039C8;
+
+    padding: 20px 50px;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+
+}
+.sec_title{
+    font-size:49px;
+    font-weight: 600;
+    text-align: center;
+
+}
+
+.grid_container .cart h3 {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.grid_container .cart p {
+    font-size: 18px;
+    margin: 0;
+}
+
+.sec_title h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0;
+    margin-bottom: 40px;
+}
+
+.big_cart1 {
+    grid-row: 1 / span 1;
+    grid-column: 1 / 3;
+}
+
+.big_cart4 {
+    grid-row: 2 / span 1;
+    grid-column: 2 / span 2;
+}
+
+.sec_title h1 {
+    font-size: 64px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.contacts_container{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content:space-between;
+    align-items: flex-start;
+    gap: 60px;
+    width: 100%;
+    max-width:
+
+
+1440px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+}
+.contacts{
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    width: 600px;
+}
+
+.header_contacts h1 {
+    margin-bottom: 24px;
+    font-size: 64px; 
+    font-weight: 600;
+}
+
+.icones {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items:center;
+    gap: 20px;
+}
+.icones img{
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    display: block;
+
+}
+
+.inputs{
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content:center;
+    align-items: center;
+    gap: 20px
+}
+
+.inputs input{
+    height: 68px;
+    padding: 20px;
+    background-color: #030A55;
+    color: #0039C8;
+    border-radius: 6px;
+    border: none;
+}
+
+.contacts_p{
+    max-width: 100%;
+    max-width: 550px;
+    font-size: 32px;
+}
+
+.form {
+    width: 500px;
+}
+
+.form h1 {
+    text-align: center;
+    margin-bottom:25px;
+}
+
+.form button{
+    background-color: #030E52;
+    color: #0039C8;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 240px;
+    height: 54px;
+    margin-top: 10px;
+}
+.contacts_container .form button:hover{
+    background-color: #1391D0;
+    color: #FFDCD9;
+    border:  3px solid #FFDCD9;
+    box-shadow: 5px 5px 0 0 #00000035;
+    transition: color 0.1s linear, background-color 0.2s linear;
+}
+.contacts_container .form button:active{
+    background-color: #51CEDB;
+    color: #030A55;
+    border: none;
+    box-shadow: none;
+    transition: color 0.1s linear, background-color 0.2s linear;
+}
+.faq_container {
+    background-color: #0039C8;
+    padding: 60px 50px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.faq_info {
+    width: 40%;
+    color: #000000;
+}
+
+.faq_info h1 {
+    margin-bottom: 16px;
+}
+
+.faq_list {
+    width: 55%;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 20px;
+}
+
+.faq_item {
+    background-color: #030A55;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.faq_item summary {
+    list-style: none;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: #0039C8;
+    user-select: none;
+}
+
+.faq_item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq_item summary::after {
+    content: "";
+    width: 36px;
+    height: 36px;
+    background-color: #FFFFFF;
+    border-radius: 6px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.faq_item[open] summary::after {
+    background-color: #D9FFDE;
+}
+
+.faq_answer {
+    padding: 0 24px 20px 24px;
+    font-size: 20px;
+    color: #0039C8;
+    line-height: 1.4;
+}
